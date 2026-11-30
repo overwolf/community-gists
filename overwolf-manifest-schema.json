@@ -20,9 +20,7 @@
             "type": "string",
             "description": "Declares the type of application. Can only be 'WebApp'",
             "enum": [
-                "WebApp",
-                "Skin",
-                "GameEventProvider"
+                "WebApp"
             ],
             "additionalProperties": false
         },
@@ -113,7 +111,30 @@
             "uniqueItems": true,
             "items": {
                 "type": "string",
-                "pattern": "(VideoCaptureSettings|Web|Camera|Microphone|Logging|Extensions|Streaming|DesktopStreaming|Profile|Clipboard|Hotkeys|Media|GameInfo|GameControl|FileSystem|LogitechLed|LogitechArx|Tray|Subscription|Shutdown|WebSocketServer)"
+                "enum": [
+                    "Camera",
+                    "Microphone",
+                    "Logging",
+                    "Extensions",
+                    "Streaming",
+                    "DesktopStreaming",
+                    "Profile",
+                    "Clipboard",
+                    "Hotkeys",
+                    "Media",
+                    "GameInfo",
+                    "GameControl",
+                    "FileSystem",
+                    "LogitechLed",
+                    "LogitechArx",
+                    "OwWebview",
+                    "VideoCaptureSettings",
+                    "Web",
+                    "Tray",
+                    "Shutdown",
+                    "WebSocketServer",
+                    "Subscription"
+                ]
             },
             "additionalProperties": false
         },
@@ -125,6 +146,11 @@
                 "type": "string"
             },
             "additionalProperties": false
+        },
+        "channel-id": {
+            "description": "A unique identifier (you will probably need to make sure the id is unique with Overwolf) that is used to communicate with your in-game plugin that is injected into the game",
+            "type": "integer",
+            "minimum": 0
         },
         "max_rotation_log_files": {
             "description": "Maximum number of rotated log files to keep.",
@@ -201,7 +227,7 @@
                 "force_browser": {
                     "description": "Causes links in the app to be opened using the user's default browser or Overwolf's browser. Takes 'user' and 'overwolf' (case insensitive).",
                     "type": "string",
-                    "pattern": "(user|overwolf)"
+                    "pattern": "^([Uu][Ss][Ee][Rr]|[Oo][Vv][Ee][Rr][Ww][Oo][Ll][Ff])$"
                 },
                 "request_referrer_force": {
                     "description": "Array of rules to forcefully set the HTTP Referer header for specific requests.",
@@ -235,10 +261,6 @@
                         "type": "string"
                     }
                 },
-                "channel-id": {
-                    "description": "A unique identifier (you will probably need to make sure the id is unique with Overwolf) that is used to communicate with your in-game plugin that is injected into the game",
-                    "type": "string"
-                },
                 "game_events": {
                     "description": "A list of game ids for which game events are required.",
                     "type": "array",
@@ -250,6 +272,9 @@
                 "game_targeting": {
                     "description": "An app can declare itself as targeted for one game or more.",
                     "type": "object",
+                    "required": [
+                        "type"
+                    ],
                     "properties": {
                         "type": {
                             "description": "The type of game targeting. Can be: 'none', 'dedicated' or 'all'.",
@@ -272,6 +297,9 @@
                 "uninstall_window": {
                     "description": "Points to a local HTML file to be loaded inside the window.",
                     "type": "object",
+                    "required": [
+                        "file"
+                    ],
                     "properties": {
                         "file": {
                             "description": "Points to a local HTML file to be loaded inside the window.",
@@ -694,6 +722,17 @@
                 "hold": {
                     "description": "Defines whether this hotkey is meant to invoke an action while being held.",
                     "type": "boolean"
+                },
+                "custom_modifier_key": {
+                    "description": "A custom key to use as a modifier for this hotkey, given as a key name in the same format as the key in \"default\" (e.g. \"`\" or \"CapsLock\").",
+                    "type": "string"
+                },
+                "game_ids": {
+                    "description": "Restrict the hotkey to specific game class IDs. When the app targets dedicated games, the hotkey applies only to games in both lists.",
+                    "type": "array",
+                    "items": {
+                        "type": "integer"
+                    }
                 }
             },
             "additionalProperties": false
@@ -722,6 +761,9 @@
         },
         "launch_event_settings": {
             "type": "object",
+            "required": [
+                "event"
+            ],
             "properties": {
                 "event": {
                     "description": "The type name of the event.",
