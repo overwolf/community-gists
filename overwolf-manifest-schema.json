@@ -159,11 +159,29 @@
         "data": {
             "description": "Extension data",
             "type": "object",
-            "required": [
-                "start_window",
-                "windows"
+            "anyOf": [
+                {
+                    "required": [
+                        "background_page"
+                    ]
+                },
+                {
+                    "required": [
+                        "start_window",
+                        "windows"
+                    ]
+                }
             ],
+            "dependencies": {
+                "windows": [
+                    "start_window"
+                ]
+            },
             "properties": {
+                "background_page": {
+                    "description": "Path to a local HTML file, relative to the app folder, loaded as the app's background page on startup. Use instead of `start_window` and `windows` in apps that create their windows at runtime (e.g. ODK apps).",
+                    "type": "string"
+                },
                 "windows": {
                     "description": "A map from window names to window settings.",
                     "type": "object",
